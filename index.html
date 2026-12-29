@@ -1,0 +1,1520 @@
+<!DOCTYPE html><html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>QR Studio  Tengeneza na Scan QR</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.9/html5-qrcode.min.js"></script><style>
+:root {
+  --bg: #0b1020;
+  --card: #131b2e;
+  --card2: #19243a;
+  --border: #26334d;
+  --text: #f1f5ff;
+  --muted: #94a3b8;
+  --primary: #7c5cff;
+  --secondary: #00d4ff;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at top left, #1c2550 0%, transparent 45%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  transition: .2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+header {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  box-shadow: 0 0 25px #7c5cff55;
+}
+
+.logo h1 {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logo p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.header-badge {
+  color: #a5f3fc;
+  background: #164e6344;
+  border: 1px solid #155e75;
+  padding: 8px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px 40px;
+}
+
+.hero {
+  text-align: center;
+  padding: 25px 10px 35px;
+}
+
+.hero h2 {
+  font-size: clamp(27px, 5vw, 42px);
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+
+.hero h2 span {
+  background: linear-gradient(90deg, #a78bfa, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 550px;
+  margin: 12px auto 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin: 0 auto 22px;
+  max-width: 430px;
+  padding: 6px;
+  background: #11192b;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.tab {
+  flex: 1;
+  background: transparent;
+  color: var(--muted);
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.tab.active {
+  color: white;
+  background: linear-gradient(135deg, #6d4aff, #4f46e5);
+  box-shadow: 0 5px 20px #6d4aff33;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 20px;
+}
+
+.card {
+  background: linear-gradient(145deg, var(--card), #10182a);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 15px 40px #00000020;
+  min-width: 0;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.card-title .icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #7c5cff22;
+  font-size: 20px;
+}
+
+.card-title h3 {
+  font-size: 17px;
+}
+
+.card-title p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 9px;
+}
+
+textarea, input[type="text"], input[type="url"] {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  outline: none;
+  background: #0b1222;
+  color: var(--text);
+  resize: vertical;
+}
+
+textarea {
+  min-height: 125px;
+}
+
+textarea:focus, input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px #7c5cff22;
+}
+
+textarea::placeholder, input::placeholder {
+  color: #64748b;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.color-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: #0b1222;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+input[type="color"] {
+  width: 42px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.color-field span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+.range-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #4f46e5);
+  color: white;
+}
+
+.btn-secondary {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-danger {
+  background: #ef444422;
+  color: #fca5a5;
+  border: 1px solid #ef444444;
+}
+
+.btn-success {
+  background: #16a34a22;
+  color: #86efac;
+  border: 1px solid #16a34a44;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.preview-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qr-preview {
+  width: 100%;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed #334155;
+  border-radius: 16px;
+  background: #0b1222;
+  padding: 20px;
+  overflow: hidden;
+}
+
+#qrcode {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+}
+
+#qrcode img, #qrcode canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.placeholder {
+  text-align: center;
+  color: var(--muted);
+}
+
+.placeholder .big {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.placeholder p {
+  font-size: 13px;
+}
+
+.preview-label {
+  margin: 17px 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+#qrDownload {
+  margin-bottom: 10px;
+}
+
+.scan-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.camera-box {
+  background: #0b1222;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+#reader {
+  width: 100%;
+  min-height: 160px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+#reader video {
+  border-radius: 10px;
+}
+
+.camera-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.status {
+  padding: 12px;
+  border-radius: 10px;
+  background: #172338;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+.status.error {
+  color: #fca5a5;
+  background: #7f1d1d33;
+  border: 1px solid #ef444433;
+}
+
+.status.success {
+  color: #86efac;
+  background: #14532d33;
+}
+
+.upload-area {
+  border: 2px dashed #334155;
+  background: #0b1222;
+  padding: 25px 15px;
+  text-align: center;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.upload-area:hover, .upload-area.dragging {
+  border-color: var(--primary);
+  background: #7c5cff11;
+}
+
+.upload-area .big {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.upload-area p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.upload-area strong {
+  color: var(--text);
+}
+
+.result-box {
+  margin-top: 18px;
+  background: #0b1222;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  display: none;
+}
+
+.result-box.show {
+  display: block;
+}
+
+.result-box h4 {
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: #a5b4fc;
+}
+
+.result-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.history-section {
+  margin-top: 25px;
+}
+
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.history-head h3 {
+  font-size: 17px;
+}
+
+.history-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.history-item {
+  background: #10182a;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.history-icon {
+  font-size: 24px;
+}
+
+.history-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-content p {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  max-height: 55px;
+  overflow: hidden;
+}
+
+.history-content small {
+  display: block;
+  color: #64748b;
+  margin-top: 7px;
+  font-size: 10px;
+}
+
+.history-actions {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.small-btn {
+  padding: 7px 10px;
+  font-size: 11px;
+  border-radius: 8px;
+}
+
+.empty-history {
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+  background: #10182a;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #1e293b;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 12px;
+  border: 1px solid #2e3c4f;
+  box-shadow: 0 10px 30px #0005;
+  z-index: 1000;
+  opacity: 0;
+  transition: .3s;
+  font-size: 13px;
+  max-width: 90%;
+  text-align: center;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+@media (max-width: 850px) {
+  .grid, .scan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qr-preview {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 520px) {
+  header {
+    padding: 17px 14px;
+  }
+
+  main {
+    padding: 0 12px 25px;
+  }
+
+  .logo h1 {
+    font-size: 20px;
+  }
+
+  .header-badge {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 15px;
+  }
+
+  .actions .btn {
+    flex: 1;
+  }
+}
+</style></head><body><header>
+  <div class="logo">
+    <div class="logo-icon">▦</div>
+    <div>
+      <h1>QR Studio</h1>
+      <p>QR Code yako kiganjani mwako</p>
+    </div>
+  </div>
+</header><main>
+  <section class="hero">
+    <h2>Tengeneza QR Code <span>Yako</span></h2>
+    <p>
+      Tengeneza, hifadhi, pakua na scan QR Code zako.
+      Zote katika sehemu moja.
+    </p>
+  </section>  <div class="tabs">
+    <button class="tab active" data-tab="generate">▦ Tengeneza</button>
+    <button class="tab" data-tab="scan">⌗ Scan</button>
+  </div>  <!-- SEHEMU YA KUTENGENEZA QR -->  <section class="panel active" id="generate">
+    <div class="grid">  <div class="card">
+    <div class="card-title">
+      <div class="icon">✎</div>
+      <div>
+        <h3>Tengeneza QR Code</h3>
+        <p>Ingiza taarifa unazotaka kuweka</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="qrText">Maandishi au Kiungo (URL)</label>
+      <textarea id="qrText"
+        placeholder="Andika maandishi au ingiza kiungo hapa..."></textarea>
+    </div>
+
+    <div class="options">
+      <div class="field">
+        <label>Rangi ya QR Code</label>
+        <div class="color-field">
+          <input type="color" id="qrColor" value="#000000">
+          <span>Rangi ya mistari</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Rangi ya Mandharinyuma</label>
+        <div class="color-field">
+          <input type="color" id="bgColor" value="#ffffff">
+          <span>Rangi ya nyuma</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="qrSize">Ukubwa wa QR Code</label>
+      <input type="range" id="qrSize" min="128" max="400"
+        step="16" value="256">
+      <div class="range-info">
+        <span>Ndogo</span>
+        <strong id="sizeValue">256 × 256 px</strong>
+        <span>Kubwa</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary btn-block" id="generateBtn">
+        Tengeneza QR Code
+      </button>
+      <button class="btn btn-secondary" id="clearBtn">
+        Futa
+      </button>
+    </div>
+  </div>
+
+  <div class="card preview-card">
+    <div class="card-title" style="width:100%">
+      <div class="icon">▦</div>
+      <div>
+        <h3>Muonekano wa QR Code</h3>
+        <p>QR Code yako itaonekana hapa</p>
+      </div>
+    </div>
+
+    <div class="qr-preview" id="qrPreview">
+      <div class="placeholder" id="qrPlaceholder">
+        <div class="big">▦</div>
+        <p>QR Code yako itaonekana hapa</p>
+      </div>
+      <div id="qrcode"></div>
+    </div>
+
+    <p class="preview-label">
+      Hakikisha QR Code inasomeka kabla ya kupakua
+    </p>
+
+    <button class="btn btn-primary btn-block" id="qrDownload" disabled>
+      ↓ Pakua PNG
+    </button>
+
+    <button class="btn btn-success btn-block" id="saveQr"
+      style="margin-top:10px" disabled>
+      Hifadhi kwenye Historia
+    </button>
+  </div>
+</div>
+
+  </section>  <!-- SEHEMU YA SCAN -->  <section class="panel" id="scan">
+    <div class="scan-grid">  <div class="card">
+    <div class="card-title">
+      <div class="icon">📷</div>
+      <div>
+        <h3>Scan kwa Kamera</h3>
+        <p>Elekeza kamera kwenye QR Code</p>
+      </div>
+    </div>
+
+    <div class="camera-box">
+      <div id="reader"></div>
+    </div>
+
+    <div class="camera-controls">
+      <button class="btn btn-primary" id="startCamera">
+        ▶ Washa Kamera
+      </button>
+      <button class="btn btn-danger" id="stopCamera" disabled>
+        ■ Zima Kamera
+      </button>
+      <button class="btn btn-secondary" id="switchCamera" disabled>
+        ⇄ Badili Kamera
+      </button>
+    </div>
+
+    <div class="status" id="cameraStatus">
+      Kamera haijawashwa. Bonyeza "Washa Kamera" kuanza.
+    </div>
+
+    <div class="result-box" id="cameraResult">
+      <h4>✓ Matokeo ya Scan</h4>
+      <div class="result-text" id="cameraResultText"></div>
+      <div class="result-actions">
+        <button class="btn btn-secondary small-btn"
+          onclick="copyResult('cameraResultText')">
+          Nakili
+        </button>
+        <button class="btn btn-primary small-btn"
+          id="openCameraLink" style="display:none">
+          Fungua Kiungo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="icon">▧</div>
+      <div>
+        <h3>Scan kwa Picha</h3>
+        <p>Pakia picha yenye QR Code</p>
+      </div>
+    </div>
+
+    <div class="upload-area" id="uploadArea">
+      <div class="big">⇧</div>
+      <p>
+        <strong>Bonyeza kupakia picha</strong><br>
+        au buruta picha na kuiweka hapa<br>
+        PNG, JPG, WEBP
+      </p>
+      <input type="file" id="imageInput"
+        accept="image/png,image/jpeg,image/webp"
+        hidden>
+    </div>
+
+    <div class="status" id="uploadStatus">
+      Chagua picha yenye QR Code ili kuisoma.
+    </div>
+
+    <div class="result-box" id="imageResult">
+      <h4>✓ Matokeo ya Scan</h4>
+      <div class="result-text" id="imageResultText"></div>
+      <div class="result-actions">
+        <button class="btn btn-secondary small-btn"
+          onclick="copyResult('imageResultText')">
+          Nakili
+        </button>
+        <button class="btn btn-primary small-btn"
+          id="openImageLink" style="display:none">
+          Fungua Kiungo
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+  </section>  <!-- HISTORIA -->  <section class="history-section">
+    <div class="card">
+      <div class="history-head">
+        <div>
+          <h3>◷ Historia ya QR Code</h3>
+          <p style="color:var(--muted);font-size:12px;margin-top:5px">
+            QR Code zako zilizotengenezwa na kusomwa
+          </p>
+        </div>
+        <button class="btn btn-danger small-btn" id="clearHistory">
+          Futa Historia Yote
+        </button>
+      </div>  <div class="history-list" id="historyList">
+    <div class="empty-history">
+      Historia yako itaonekana hapa.
+    </div>
+  </div>
+</div>
+
+  </section>
+</main><footer>
+  QR Studio © 2026 — Imetengenezwa kwa urahisi wa matumizi.
+</footer><div class="toast" id="toast"></div><script>
+"use strict";
+
+
+const $ = (id) => document.getElementById(id);
+
+const qrText = $("qrText");
+const qrColor = $("qrColor");
+const bgColor = $("bgColor");
+const qrSize = $("qrSize");
+const qrcodeBox = $("qrcode");
+const qrPlaceholder = $("qrPlaceholder");
+
+let generatedQR = null;
+let generatedText = "";
+let scanner = null;
+let cameraRunning = false;
+let cameras = [];
+let cameraIndex = 0;
+let lastCameraResult = "";
+let lastImageResult = "";
+
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2600);
+}
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t =>
+      t.classList.remove("active")
+    );
+
+    document.querySelectorAll(".panel").forEach(p =>
+      p.classList.remove("active")
+    );
+
+    tab.classList.add("active");
+    $(tab.dataset.tab).classList.add("active");
+  });
+});
+
+qrSize.addEventListener("input", () => {
+  $("sizeValue").textContent =
+    qrSize.value + " × " + qrSize.value + " px";
+});
+
+function generateQR() {
+  const text = qrText.value.trim();
+
+  if (!text) {
+    showToast("Tafadhali ingiza maandishi au kiungo kwanza.");
+    qrText.focus();
+    return;
+  }
+
+  if (typeof QRCode === "undefined") {
+    showToast("Maktaba ya QR haijapakiwa. Angalia intaneti.");
+    return;
+  }
+
+  qrcodeBox.innerHTML = "";
+  qrPlaceholder.style.display = "none";
+
+  const size = Number(qrSize.value);
+
+  try {
+    generatedQR = new QRCode(qrcodeBox, {
+      text: text,
+      width: size,
+      height: size,
+      colorDark: qrColor.value,
+      colorLight: bgColor.value,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    generatedText = text;
+
+    $("qrDownload").disabled = false;
+    $("saveQr").disabled = false;
+
+    showToast("QR Code imetengenezwa vizuri!");
+
+  } catch (error) {
+    console.error(error);
+    showToast("Imeshindwa kutengeneza QR Code.");
+  }
+}
+
+$("generateBtn").addEventListener("click", generateQR);
+
+$("clearBtn").addEventListener("click", () => {
+  qrText.value = "";
+  qrcodeBox.innerHTML = "";
+  qrPlaceholder.style.display = "block";
+
+  generatedQR = null;
+  generatedText = "";
+
+  $("qrDownload").disabled = true;
+  $("saveQr").disabled = true;
+
+  showToast("Sehemu ya kutengeneza QR imefutwa.");
+});
+
+function getQRImage() {
+  const canvas = qrcodeBox.querySelector("canvas");
+
+  if (canvas) {
+    return canvas.toDataURL("image/png");
+  }
+
+  const img = qrcodeBox.querySelector("img");
+
+  if (img && img.src) {
+    return img.src;
+  }
+
+  return null;
+}
+
+$("qrDownload").addEventListener("click", () => {
+  const image = getQRImage();
+
+  if (!image) {
+    showToast("Tengeneza QR Code kwanza.");
+    return;
+  }
+
+  const link = document.createElement("a");
+  link.href = image;
+  link.download = "QR-Studio.png";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  showToast("QR Code imepakuliwa!");
+});
+const STORAGE_KEY = "qrStudioHistory";
+
+function getHistory() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+}
+
+function saveHistory(data) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    renderHistory();
+  } catch (error) {
+    console.error(error);
+    showToast("Hifadhi imejaa. Futa baadhi ya historia.");
+  }
+}
+
+function addHistory(type, text, image = "") {
+  const history = getHistory();
+
+  history.unshift({
+    id: Date.now().toString() + Math.random().toString(16).slice(2),
+    type: type,
+    text: text,
+    image: image,
+    date: new Date().toLocaleString("sw-TZ")
+  });
+  saveHistory(history.slice(0, 50));
+}
+
+$("saveQr").addEventListener("click", () => {
+  if (!generatedText) {
+    showToast("Hakuna QR Code ya kuhifadhi.");
+    return;
+  }
+
+  addHistory("generate", generatedText, getQRImage());
+  showToast("QR Code imehifadhiwa kwenye historia.");
+});
+
+function renderHistory() {
+  const history = getHistory();
+  const container = $("historyList");
+
+  container.innerHTML = "";
+
+  if (!history.length) {
+    container.innerHTML =
+      '<div class="empty-history">Historia yako itaonekana hapa.</div>';
+    return;
+  }
+
+  history.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "history-item";
+
+    const icon = document.createElement("div");
+    icon.className = "history-icon";
+    icon.textContent = item.type === "generate" ? "▦" : "⌗";
+
+    const content = document.createElement("div");
+    content.className = "history-content";
+
+    const text = document.createElement("p");
+    text.textContent = item.text;
+
+    const date = document.createElement("small");
+    date.textContent = item.date;
+
+    const actions = document.createElement("div");
+    actions.className = "history-actions";
+
+    const copyBtn = document.createElement("button");
+    copyBtn.className = "btn btn-secondary small-btn";
+    copyBtn.textContent = "Nakili";
+
+    copyBtn.addEventListener("click", () => {
+      copyText(item.text);
+    });
+
+    actions.appendChild(copyBtn);
+
+    if (item.type === "generate" && item.image) {
+      const downloadBtn = document.createElement("button");
+      downloadBtn.className = "btn btn-primary small-btn";
+      downloadBtn.textContent = "Pakua";
+
+      downloadBtn.addEventListener("click", () => {
+        const link = document.createElement("a");
+        link.href = item.image;
+        link.download = "QR-Studio-Historia.png";
+        link.click();
+      });
+
+      actions.appendChild(downloadBtn);
+    }
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "btn btn-danger small-btn";
+    deleteBtn.textContent = "Futa";
+
+    deleteBtn.addEventListener("click", () => {
+      const updated = getHistory().filter(h => h.id !== item.id);
+      saveHistory(updated);
+      showToast("Rekodi imefutwa.");
+    });
+
+    actions.appendChild(deleteBtn);
+
+    content.appendChild(text);
+    content.appendChild(date);
+    content.appendChild(actions);
+
+    card.appendChild(icon);
+    card.appendChild(content);
+
+    container.appendChild(card);
+  });
+}
+
+$("clearHistory").addEventListener("click", () => {
+  if (!getHistory().length) {
+    showToast("Historia tayari haina rekodi.");
+    return;
+  }
+
+  if (confirm("Una uhakika unataka kufuta historia yote?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    renderHistory();
+    showToast("Historia yote imefutwa.");
+  }
+});
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+
+      const copied = document.execCommand("copy");
+      area.remove();
+
+      if (!copied) throw new Error("Kunakili kumeshindikana");
+    }
+
+    showToast("Taarifa imenakiliwa!");
+  } catch (error) {
+    console.error(error);
+    showToast("Imeshindwa kunakili. Jaribu tena.");
+  }
+}
+
+function copyResult(elementId) {
+  copyText($(elementId).textContent);
+}
+
+
+function isURL(text) {
+  try {
+    const url = new URL(text);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch (error) {
+    return false;
+  }
+}
+
+function setResult(text, boxId, textId, linkId) {
+  $(textId).textContent = text;
+  $(boxId).classList.add("show");
+
+  const linkBtn = $(linkId);
+
+  if (isURL(text)) {
+    linkBtn.style.display = "inline-flex";
+    linkBtn.onclick = () => {
+      window.open(text, "_blank", "noopener,noreferrer");
+    };
+  } else {
+    linkBtn.style.display = "none";
+    linkBtn.onclick = null;
+  }
+}
+function setCameraStatus(message, type = "") {
+  const status = $("cameraStatus");
+  status.textContent = message;
+  status.className = "status" + (type ? " " + type : "");
+}
+
+async function startCamera() {
+  if (typeof Html5Qrcode === "undefined") {
+    setCameraStatus(
+      "Maktaba ya Scan haijapakiwa. Hakikisha una intaneti.",
+      "error"
+    );
+    return;
+  }
+
+  if (cameraRunning) return;
+
+  try {
+    setCameraStatus("Inaomba ruhusa ya kamera...");
+
+    scanner = new Html5Qrcode("reader");
+
+    cameras = await Html5Qrcode.getCameras();
+
+    if (!cameras || cameras.length === 0) {
+      throw new Error("Hakuna kamera iliyopatikana.");
+    }
+
+    cameraIndex = cameras.length - 1;
+
+    const cameraId = cameras[cameraIndex].id;
+
+    await scanner.start(
+      cameraId,
+      {
+        fps: 10,
+        qrbox: (width, height) => {
+          const side = Math.min(width, height, 250);
+          return { width: side, height: side };
+        },
+        aspectRatio: 1.0
+      },
+      (decodedText) => {
+        if (decodedText === lastCameraResult) return;
+
+        lastCameraResult = decodedText;
+
+        setResult(
+          decodedText,
+          "cameraResult",
+          "cameraResultText",
+          "openCameraLink"
+        );
+
+        addHistory("scan", decodedText);
+
+        setCameraStatus("QR Code imesomwa vizuri!", "success");
+
+        showToast("QR Code imesomwa!");
+
+
+        stopCamera();
+      },
+      () => {
+
+      }
+    );
+
+    cameraRunning = true;
+
+    $("startCamera").disabled = true;
+    $("stopCamera").disabled = false;
+    $("switchCamera").disabled = cameras.length < 2;
+
+    setCameraStatus("Kamera imewashwa. Elekeza kwenye QR Code.", "success");
+
+  } catch (error) {
+    console.error(error);
+
+    cameraRunning = false;
+
+    if (scanner) {
+      try {
+        await scanner.clear();
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+
+    scanner = null;
+
+    $("startCamera").disabled = false;
+    $("stopCamera").disabled = true;
+    $("switchCamera").disabled = true;
+
+    let message = "Imeshindwa kuwasha kamera.";
+
+    if (error.name === "NotAllowedError") {
+      message = "Ruhusa ya kamera imekataliwa. Ruhusu kamera kwenye mipangilio ya kivinjari.";
+    } else if (error.name === "NotFoundError") {
+      message = "Kamera haijapatikana kwenye kifaa.";
+    } else if (error.name === "NotReadableError") {
+      message = "Kamera inatumika na programu nyingine.";
+    } else if (location.protocol !== "https:" &&
+               location.hostname !== "localhost") {
+      message = "Kamera inahitaji HTTPS au localhost. Fungua kupitia Live Server.";
+    } else if (error.message) {
+      message = error.message;
+    }
+
+    setCameraStatus(message, "error");
+  }
+}
+
+async function stopCamera() {
+  if (!scanner || !cameraRunning) return;
+
+  try {
+    await scanner.stop();
+    await scanner.clear();
+  } catch (error) {
+    console.warn(error);
+  }
+
+  scanner = null;
+  cameraRunning = false;
+
+  $("startCamera").disabled = false;
+  $("stopCamera").disabled = true;
+  $("switchCamera").disabled = true;
+
+  setCameraStatus("Kamera imezimwa.");
+}
+
+$("startCamera").addEventListener("click", startCamera);
+$("stopCamera").addEventListener("click", stopCamera);
+
+$("switchCamera").addEventListener("click", async () => {
+  if (!cameraRunning || cameras.length < 2) return;
+
+  await stopCamera();
+
+  cameraIndex = (cameraIndex + 1) % cameras.length;
+  await startSelectedCamera(cameraIndex);
+});
+
+async function startSelectedCamera(index) {
+  if (typeof Html5Qrcode === "undefined") return;
+
+  try {
+    scanner = new Html5Qrcode("reader");
+
+    await scanner.start(
+      cameras[index].id,
+      {
+        fps: 10,
+        qrbox: 250
+      },
+      (decodedText) => {
+        if (decodedText === lastCameraResult) return;
+
+        lastCameraResult = decodedText;
+
+        setResult(
+          decodedText,
+          "cameraResult",
+          "cameraResultText",
+          "openCameraLink"
+        );
+
+        addHistory("scan", decodedText);
+
+        setCameraStatus("QR Code imesomwa vizuri!", "success");
+
+        showToast("QR Code imesomwa!");
+
+        stopCamera();
+      },
+      () => {}
+    );
+
+    cameraRunning = true;
+
+    $("startCamera").disabled = true;
+    $("stopCamera").disabled = false;
+    $("switchCamera").disabled = cameras.length < 2;
+
+    setCameraStatus("Kamera imebadilishwa.", "success");
+
+  } catch (error) {
+    console.error(error);
+    scanner = null;
+    cameraRunning = false;
+
+    $("startCamera").disabled = false;
+    $("stopCamera").disabled = true;
+    $("switchCamera").disabled = true;
+
+    setCameraStatus("Imeshindwa kubadili kamera.", "error");
+  }
+}
+const uploadArea = $("uploadArea");
+const imageInput = $("imageInput");
+
+uploadArea.addEventListener("click", () => {
+  imageInput.click();
+});
+
+imageInput.addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+
+  if (file) {
+    await scanImage(file);
+  }
+
+  imageInput.value = "";
+});
+
+uploadArea.addEventListener("dragover", (event) => {
+  event.preventDefault();
+  uploadArea.classList.add("dragging");
+});
+
+uploadArea.addEventListener("dragleave", () => {
+  uploadArea.classList.remove("dragging");
+});
+
+uploadArea.addEventListener("drop", async (event) => {
+  event.preventDefault();
+  uploadArea.classList.remove("dragging");
+
+  const file = event.dataTransfer.files[0];
+
+  if (file) {
+    await scanImage(file);
+  }
+});
+
+async function scanImage(file) {
+  const allowedTypes = [
+    "image/png",
+    "image/jpeg",
+    "image/webp"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    $("uploadStatus").textContent =
+      "Tafadhali chagua picha ya PNG, JPG au WEBP.";
+    $("uploadStatus").className = "status error";
+    return;
+  }
+
+  if (typeof Html5Qrcode === "undefined") {
+    $("uploadStatus").textContent =
+      "Maktaba ya Scan haijapakiwa. Angalia intaneti.";
+    $("uploadStatus").className = "status error";
+    return;
+  }
+
+  $("uploadStatus").textContent = "Inasoma picha...";
+  $("uploadStatus").className = "status";
+
+  try {
+    const imageScanner = new Html5Qrcode("reader");
+
+    const decodedText = await imageScanner.scanFile(file, true);
+
+    lastImageResult = decodedText;
+
+    setResult(
+      decodedText,
+      "imageResult",
+      "imageResultText",
+      "openImageLink"
+    );
+
+    addHistory("scan", decodedText);
+
+    $("uploadStatus").textContent = "QR Code imesomwa vizuri!";
+    $("uploadStatus").className = "status success";
+
+    showToast("QR Code kutoka picha imesomwa!");
+
+  } catch (error) {
+    console.error(error);
+
+    $("uploadStatus").textContent =
+      "QR Code haijapatikana kwenye picha. Jaribu picha iliyo wazi zaidi.";
+    $("uploadStatus").className = "status error";
+  }
+}
+renderHistory();
+
+if (typeof QRCode === "undefined") {
+  console.warn("QRCode.js haijapakiwa. Angalia intaneti.");
+}
+
+if (typeof Html5Qrcode === "undefined") {
+  console.warn("html5-qrcode haijapakiwa. Angalia intaneti.");
+}
+
+</script></body>
+</html>
